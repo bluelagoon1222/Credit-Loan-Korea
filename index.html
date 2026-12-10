@@ -487,5 +487,28 @@ $("boards").addEventListener("click", e => {
 $("boards").addEventListener("keydown", e => { if (e.key === "Enter" && e.target.matches("tr.row")) e.target.click(); });
 load();
 </script>
+<!-- sj-tour: 사용법 안내 (공용 /tour/tour.js) -->
+<script>
+window.SJ_TOUR={key:'credit-loan',
+page:()=>{const b=document.querySelector('.kinds button[aria-selected="true"]');return b?b.dataset.kind:'lend'},
+pages:{
+lend:{label:'대차 잔고',steps:[
+{sel:'.guide',k:'먼저',h:'세 가지 잔고 읽는 법',p:'대차·공매도·신용융자 모두 \'늘면 하락 쪽, 줄면 상승 쪽\'으로 읽습니다. 아래 표도 파란 표=잔고 증가(하락 압력), 빨간 표=잔고 감소(상승 여건)입니다.'},
+{sel:'.kinds',k:'종류',h:'잔고 종류 탭',p:'대차 잔고 · 공매도 잔고 · 신용융자(준비 중)를 바꿔 봅니다. 탭마다 처음 들어가면 짧은 안내가 나옵니다.'},
+{sel:'#segS',k:'정렬',h:'정렬 기준',p:'변화율(%) · 상장주식 대비 비율 변화(%p) · 증감 금액 · 연속일 중 무엇으로 순위를 매길지 고릅니다. 아래에 기준 설명이 나옵니다.'},
+{sel:'#segP',k:'기간',h:'비교 기간',p:'1·5·20·60일 전과 비교한 증감을 봅니다. 데이터가 그만큼 쌓여야 표시됩니다.'},
+{sel:'#segM',k:'시장',h:'시장 · 최소 잔고 · 검색',p:'전체·코스피·코스닥을 고르고, 최소 잔고(1억·10억·100억)로 잔고가 작아 변화율이 튀는 소형주를 걸러 냅니다. 오른쪽 검색창으로 종목을 찾습니다.'},
+{sel:'#boards .board',k:'순위',h:'증가 · 감소 순위표',p:'잔고가 늘어난 종목과 줄어든 종목을 좌우로 비교합니다. 종목을 누르면 표 위에 60일 잔고·주가 차트가 열립니다.'},
+{sel:'#totBox',k:'추이',h:'시장 전체 잔고 추이',p:'시장 전체 잔고가 늘고 있는지 줄고 있는지 흐름을 봅니다.'}]},
+short:{label:'공매도 잔고',steps:[
+{sel:'.kinds button[data-kind="short"]',k:'공매도',h:'공매도 잔고 탭',p:'빌린 주식을 실제로 팔고 아직 되사지 않은 수량입니다. 늘면 하락 베팅 확대, 줄면 되사서 갚는 매수로 읽습니다.'},
+{sel:'#boards .board',k:'순위',h:'증가 · 감소 순위표',p:'정렬·기간·시장 필터는 대차 탭과 같습니다. 공매도 잔고가 큰 종목이 호재로 급등하면 되사기 매수가 몰릴 수 있습니다(숏커버링).'},
+{sel:'#totBox',k:'추이',h:'시장 전체 공매도 잔고',p:'시장 전체 공매도 잔고의 흐름입니다.'}]},
+credit:{label:'신용융자',steps:[
+{sel:'#boards',k:'준비 중',h:'신용융자는 준비 중',p:'종목별 신용잔고는 증권사 API(프로그램 연결 통로, 계좌 필요)로만 받을 수 있어 아직 표시하지 않습니다.'}]}
+}};
+</script>
+<script src="/tour/tour.js?v=1" defer></script>
+<!-- /sj-tour -->
 </body>
 </html>
