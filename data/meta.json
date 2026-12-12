@@ -1,1 +1,1 @@
-{"holidays":["20260924","20260925","20261005","20261009"],"errors":[],"lend_key":true}
+{"holidays":["20260924","20260925","20261005","20261009"],"errors":["short 20261211: HTTPSConnectionPool(host='data.krx.co.kr', port=443): Read timed out. (read timeout=15)","short 20261210: HTTPSConnectionPool(host='data.krx.co.kr', port=443): Read timed out. (read timeout=15)"],"lend_key":true}
